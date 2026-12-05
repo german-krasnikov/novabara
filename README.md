@@ -2,7 +2,7 @@
 
 Practice Polish or English through a Russian-language interface. Start with the Polish sentence *To jest moja piękna żona* (“This is my beautiful wife”). How would you say “I see my beautiful wife”? Try the sentence, reveal the answer, and rate how well you remembered it. The app saves progress in your browser and schedules reviews using FSRS.
 
-**[Open Biome Lingua](https://german-krasnikov.github.io/biome-lingua/)**
+**[Open Biome Lingua](https://german-krasnikov.github.io/biome-lingua/)** · [Learner guide](https://german-krasnikov.github.io/biome-lingua/docs/) · [Local distribution guide](https://german-krasnikov.github.io/biome-lingua/docs/distribution.html)
 
 ## Try a sentence card
 
