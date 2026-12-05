@@ -29,3 +29,9 @@ Open [the local app](http://127.0.0.1:8000/) and try the first card. Press Ctrl+
 GitHub Pages serves the root of `main`. The entry point is [index.html](index.html). The [loader](composeApp.js) checks browser support for the required WebAssembly features and chooses the Wasm or JavaScript application bundle. The distribution includes [exam audio](exam-audio/), [exam images](exam-images/), and [Rive animations](rive/).
 
 To update the site, copy in the generated distribution from the Compose build project. Keep the loader, JavaScript bundles, and Wasm files from the same build and preserve the asset paths. This checkout contains the deployment artifacts only. Before publishing, serve the updated files locally, complete a card, switch courses, and play a listening exercise.
+
+## License
+
+The original Biome Lingua software and documentation are available under the
+[MIT License](LICENSE). Bundled dependencies, animations, and third-party exam
+materials retain their own terms. See [Third-party notices](THIRD-PARTY-NOTICES.md).
