@@ -20,7 +20,7 @@ python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
     <h2 id="publish">Update the distribution</h2>
     <ol>
       <li>Obtain a matching set of generated files from the Compose build project. The entry point loads <code>composeApp.js</code>, which tests for the required WebAssembly features and chooses <code>originWasmComposeApp.js</code> or <code>originJsComposeApp.js</code>.</li>
-      <li>Keep the generated bundle names and relative paths together. Preserve <code>exam-audio/</code>, <code>exam-images/</code>, <code>rive/</code>, the documentation directory, and the root <code>.nojekyll</code> file when replacing the distribution.</li>
+      <li>Keep the generated bundle names and relative paths together. Preserve <code>exam-audio/</code>, <code>exam-images/</code>, <code>rive/</code>, the documentation directory, and the root <code>.nojekyll</code> file when replacing the distribution. Preserve the <a href="../LICENSE">project license</a> and update the <a href="../THIRD-PARTY-NOTICES.md">third-party notices</a> for any dependency or asset changes.</li>
       <li>Serve the directory as above. Complete a Polish card, switch to English and play an A1 listening exercise. Open the learner guide from the README and follow its trainer link.</li>
       <li>GitHub Pages publishes the root of <code>main</code>. After merge, check the <a href="../">published app</a> and <a href="./">learner guide</a> under the project prefix.</li>
     </ol>
