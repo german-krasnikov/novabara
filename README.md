@@ -4,6 +4,29 @@ Practice Polish or English through a Russian-language interface. Start with the 
 
 **[Open Biome Lingua](https://german-krasnikov.github.io/biome-lingua/)** · [Learner guide](https://german-krasnikov.github.io/biome-lingua/docs/) · [Local distribution guide](https://german-krasnikov.github.io/biome-lingua/docs/distribution.html)
 
+<details>
+<summary>Watch five terminal tasks</summary>
+
+![Animated terminal session with five verified tasks](examples/terminal/terminal.svg)
+
+</details>
+
+<details>
+<summary>See the same tasks in a Claude Desktop conversation</summary>
+
+Illustrated conversations about pasted terminal output. The app itself runs in the browser.
+
+![Illustrated conversation using the captured results](examples/terminal/chat.svg)
+
+</details>
+
+<details>
+<summary>Copy the commands and read the complete output</summary>
+
+[Open the five text walkthroughs and their prerequisites](examples/terminal/README.md).
+
+</details>
+
 ## Try a sentence card
 
 1. Open Cards → Sentence Chain. Polish is selected on first use. Look for the exercise with the words “wife” and “beautiful.”
