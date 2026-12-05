@@ -30,6 +30,8 @@ GitHub Pages serves the root of `main`. The entry point is [index.html](index.ht
 
 To update the site, copy in the generated distribution from the Compose build project. Keep the loader, JavaScript bundles, and Wasm files from the same build and preserve the asset paths. This checkout contains the deployment artifacts only. Before publishing, serve the updated files locally, complete a card, switch courses, and play a listening exercise.
 
+[Maintainer guide](AI/README.md)
+
 ## License
 
 The original Biome Lingua software and documentation are available under the
