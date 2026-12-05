@@ -1,20 +1,20 @@
 # Biome Lingua
 
-Тренажёр польского и английского для русскоязычных учащихся. Вы меняете предложение по заданному условию, раскрываете ответ и отмечаете, удалось ли вспомнить форму. Прогресс сохраняется в этом браузере, а интервальные повторения планируются по FSRS.
+Practice Polish or English through a Russian-language interface. Start with the Polish sentence *To jest moja piękna żona* (“This is my beautiful wife”). How would you say “I see my beautiful wife”? Try the sentence, reveal the answer, and rate how well you remembered it. The app saves progress in your browser and schedules reviews using FSRS.
 
-**[Открыть тренажёр](https://german-krasnikov.github.io/biome-lingua/)**
+**[Open Biome Lingua](https://german-krasnikov.github.io/biome-lingua/)**
 
-## Попробуйте одну карточку
+## Try a sentence card
 
-1. Откройте **Карточки → Цепочка предложений**. При первом запуске выбран польский. В наборе «жена · красивый» вы встретите фразу *To jest moja piękna żona*.
-2. Прочитайте вопрос, нажмите **Что скажешь? Дальше**, затем **Перейти к заданию**. Попробуйте перестроить фразу с *Widzę…* и проследите, как меняются окончания.
-3. Раскройте ответ и оцените себя кнопками **Повторить** или **Вспомнил**. Для английского курса откройте **Настройки → Изучаемый язык → Английский**.
+1. Open Cards → Sentence Chain. Polish is selected on first use. Look for the exercise with the words “wife” and “beautiful.”
+2. Read the prompt and advance to the exercise. Reformulate the sentence starting with *Widzę…* (“I see…”), then reveal the answer and check the endings.
+3. Choose the rating for “repeat” or “remembered.” To try the English course, open Settings and change the language you are learning to English.
 
-В разделе **Слова** можно отдельно тренировать лексику, а в **Таблицах и схеме** — смотреть формы. Для тренировки на слух есть **Аудирование**, для экзаменационных заданий — **Экзамен**. Если хотите перенести результаты в другой браузер, начните с экспорта в разделе **Прогресс**.
+The menu names above are English translations of the Russian interface. The app also includes vocabulary practice, reference tables, listening exercises, and exam tasks. To move your results to another browser, export them from the Progress screen.
 
-## Локальный запуск готовой версии
+## Run locally
 
-Репозиторий содержит собранное веб-приложение. Чтобы открыть свою копию, нужны Git, Python 3 и браузер. Клонирование скачивает также аудиозаписи экзаменов.
+The repository contains the built web app, including exam recordings. With Git and Python 3 installed, run the following commands.
 
 ```sh
 git clone https://github.com/german-krasnikov/biome-lingua.git
@@ -22,10 +22,10 @@ cd biome-lingua
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Откройте [локальную версию](http://127.0.0.1:8000/) и пройдите первую карточку. Остановить сервер можно сочетанием Ctrl+C. Локальная копия и GitHub Pages имеют разные адреса, поэтому у каждой своё браузерное хранилище. Даже при локальном запуске некоторые задания на аудирование загружают MP3 с GitHub Pages и требуют доступа к интернету.
+Open [the local app](http://127.0.0.1:8000/) and try the first card. Press Ctrl+C in the terminal to stop the server. The local app and GitHub Pages each have their own browser storage. Some listening exercises fetch MP3 files from GitHub Pages even when you serve the app locally.
 
-## Что опубликовано
+## Update the published build
 
-Точкой входа служит [index.html](index.html). Загрузчик [composeApp.js](composeApp.js) проверяет поддерживаемые браузером возможности WebAssembly и выбирает соответствующую сборку. Записи для заданий находятся в [exam-audio](exam-audio/), изображения — в [exam-images](exam-images/), файлы анимаций — в [rive](rive/).
+GitHub Pages serves the root of `main`. The entry point is [index.html](index.html). The [loader](composeApp.js) checks browser support for the required WebAssembly features and chooses the Wasm or JavaScript application bundle. The distribution includes [exam audio](exam-audio/), [exam images](exam-images/), and [Rive animations](rive/).
 
-GitHub Pages публикует корень ветки `main`. Для проверки обновления откройте карточку, перейдите к заданию, смените курс и запустите запись в задании на аудирование. При обновлении сборки сохраняйте относительные пути и согласованно заменяйте загрузчик, JS- и Wasm-файлы. Проект сборки Compose и исходники учебных упражнений в этот дистрибутив не входят.
+To update the site, copy in the generated distribution from the Compose build project. Keep the loader, JavaScript bundles, and Wasm files from the same build and preserve the asset paths. This checkout contains the deployment artifacts only. Before publishing, serve the updated files locally, complete a card, switch courses, and play a listening exercise.
