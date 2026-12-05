@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run locally and publish · Biome Lingua</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <nav aria-label="Documentation"><strong>Biome Lingua</strong><a href="./">Learner guide</a><a aria-current="page" href="distribution.html">Run locally</a></nav>
+  <main id="main">
+    <h1>Run the published build locally</h1>
+    <p>This repository distributes a compiled Compose web app. Use Git, Python 3 and a browser to serve the same files that GitHub Pages serves.</p>
+    <pre><code>git clone https://github.com/german-krasnikov/biome-lingua.git
+cd biome-lingua
+python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+    <p>Open <a href="http://127.0.0.1:8000/">the local trainer</a>. Keep the terminal running while you use the app. Press Ctrl+C to stop the server. Internet access is needed for exercises that request audio from GitHub Pages.</p>
+    <h2 id="publish">Update the distribution</h2>
+    <ol>
+      <li>Obtain a matching set of generated files from the Compose build project. The entry point loads <code>composeApp.js</code>, which tests for the required WebAssembly features and chooses <code>originWasmComposeApp.js</code> or <code>originJsComposeApp.js</code>.</li>
+      <li>Keep the generated bundle names and relative paths together. Preserve <code>exam-audio/</code>, <code>exam-images/</code>, <code>rive/</code>, the documentation directory, and the root <code>.nojekyll</code> file when replacing the distribution.</li>
+      <li>Serve the directory as above. Complete a Polish card, switch to English and play an A1 listening exercise. Open the learner guide from the README and follow its trainer link.</li>
+      <li>GitHub Pages publishes the root of <code>main</code>. After merge, check the <a href="../">published app</a> and <a href="./">learner guide</a> under the project prefix.</li>
+    </ol>
+    <h2 id="troubleshooting">Troubleshoot a blank screen or silent recording</h2>
+    <p>For a blank screen, open the browser network panel and reload. Check the selected application bundle, Wasm files, and their paths against the files in the distribution. For silent audio, start playback and check the requested MP3 URL, network connectivity and browser volume.</p>
+    <p><a href="https://github.com/german-krasnikov/biome-lingua">View the distribution on GitHub</a></p>
+  </main>
+</body>
+</html>
