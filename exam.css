@@ -1,4 +1,30 @@
-.exam-page { max-width: 680px; margin: 0 auto; padding: 16px; }
+/* Shared palette for the exercise screens, including focus and evaluated answers. */
+.exam-page, .mission-page, .cloze-page, .audio-cloze-page {
+  --primary: var(--blue);
+  --on-primary: #071524;
+  --on-surface-variant: var(--muted);
+  --surface-variant: var(--line);
+  --outline: var(--line);
+  --warning: #ffb347;
+  --error: var(--before);
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(0px, 3vw - 10px, 16px);
+  overflow-wrap: anywhere;
+}
+:root[data-theme=light] :is(.exam-page, .mission-page, .cloze-page, .audio-cloze-page) {
+  --on-primary: white;
+  --warning: #885100;
+}
+.exam-card, .exam-module-card, .mission-card { background: var(--surface); }
+.exam-nav-btn, .exam-option, .eh-switcher-btn { min-height: 44px; }
+.exam-nav, .exam-module-card, .mission-result { flex-wrap: wrap; }
+.exam-input, .exam-textarea { min-width: 0; }
+@media (max-width: 480px) {
+  .mission-answer-wrap { flex-direction: column; }
+  .mission-answer-wrap button { width: 100%; }
+}
+
 .exam-title { font-size: 1.1rem; margin: 0 0 12px; }
 .exam-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .exam-progress-text { font-size: 0.9rem; color: var(--on-surface-variant, #888); white-space: nowrap; }
@@ -14,7 +40,7 @@
 .exam-option.selected { border-color: var(--primary, #7eb6ff); background: rgba(126, 182, 255, 0.15); font-weight: 600; }
 .exam-input-wrap { margin-bottom: 16px; }
 .exam-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--outline, #444); border-radius: 10px; background: transparent; color: inherit; font-size: 1rem; box-sizing: border-box; }
-.exam-input:focus { outline: none; border-color: var(--primary, #7eb6ff); }
+.exam-input:focus { border-color: var(--focus); }
 .exam-nav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .preview-listening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 16px; }
 .exam-nav-spacer { flex: 1; }
@@ -36,6 +62,9 @@
 .exam-review-rubric { box-sizing: border-box; margin: 0; padding-left: 20px; }
 .exam-review-correct { color: var(--green); font-weight: 600; }
 .exam-review-item.partial .exam-review-correct { color: var(--text); }
+
+.audio-cloze-page > h3.exam-title { margin-top: 20px; }
+.exam-page > .exam-nav-btn + .exam-list { margin-top: 12px; }
 
 /* Exam list */
 .exam-list { display: flex; flex-direction: column; gap: 12px; }
@@ -75,7 +104,7 @@
 .exam-writing-prompt p { margin: 0 0 8px; }
 .exam-word-limit { font-size: 0.85rem; color: var(--on-surface-variant, #888); margin-bottom: 8px; }
 .exam-textarea { width: 100%; padding: 14px 16px; border: 1.5px solid var(--outline, #444); border-radius: 10px; background: transparent; color: inherit; font-size: 1rem; box-sizing: border-box; resize: vertical; font-family: inherit; line-height: 1.6; }
-.exam-textarea:focus { outline: none; border-color: var(--primary, #7eb6ff); }
+.exam-textarea:focus { border-color: var(--focus); }
 .exam-word-count { font-size: 0.85rem; color: var(--on-surface-variant, #888); margin: 6px 0 16px; }
 .exam-writing-done { margin: 16px 0; }
 .exam-writing-review { margin: 12px 0; padding: 12px; border: 1px solid var(--outline, #444); border-radius: 8px; }
@@ -125,7 +154,7 @@
 /* Custom audio player — segment only */
 .exam-audio-hidden { display: none; }
 .exam-custom-player { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface-raised, #142133); color: var(--text, #e4ebf5); border-radius: 24px; margin-bottom: 12px; }
-.player-play-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--primary, #7eb6ff); color: var(--on-primary, #000); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.player-play-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--primary, #7eb6ff); color: var(--on-primary, #000); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .player-play-btn:hover { opacity: 0.9; }
 .player-progress-wrap { flex: 1; cursor: pointer; padding: 8px 0; }
 .player-progress-bar { height: 6px; background: var(--surface-variant, #333); border-radius: 3px; overflow: hidden; position: relative; }
@@ -153,7 +182,7 @@
 .mission-list { display: flex; flex-direction: column; gap: 12px; }
 .mission-card { padding: 16px; border: 1.5px solid var(--outline, #444); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
 .mission-card-title { font-size: 1.1rem; font-weight: 600; }
-.mission-card-goal { font-size: 0.9rem; color: var(--on-surface-variant, #888); }
+.mission-card-goal { margin: 0 0 6px; line-height: 1.5; font-size: 0.95rem; color: var(--on-surface-variant, #888); }
 .mission-situation { font-size: 1.05rem; margin-bottom: 4px; }
 .mission-prompt { color: var(--on-surface-variant, #888); margin-bottom: 14px; }
 .mission-choices { display: flex; flex-direction: column; gap: 8px; }

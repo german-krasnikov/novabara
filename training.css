@@ -1,4 +1,4 @@
-:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--background);font-size:16px;--background:#0a1019;--surface:#101a28;--surface-raised:#142133;--field:#0e1825;--text:#e4ebf5;--muted:#9cacc1;--line:#29394e;--blue:#67c9fa;--green:#8de0b2;--focus:#67c9fa;--before:#ff8383;--after:#4fd8c9;--button:#162334;--button-text:#d4dfef;--button-hover:#20344c;--button-hover-border:#5c8bb5;--table-head:#183049;--table-row:#14263a}
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--text);background:var(--background);font-size:100%;--background:#0a1019;--surface:#101a28;--surface-raised:#142133;--field:#0e1825;--text:#e4ebf5;--muted:#9cacc1;--line:#29394e;--blue:#67c9fa;--green:#8de0b2;--focus:#67c9fa;--before:#ff8383;--after:#4fd8c9;--button:#162334;--button-text:#d4dfef;--button-hover:#20344c;--button-hover-border:#5c8bb5;--table-head:#183049;--table-row:#14263a}
 :root[data-theme=light]{color-scheme:light;--background:#f5f7fb;--surface:#ffffff;--surface-raised:#f0f5fb;--field:#ffffff;--text:#1c2938;--muted:#4f6277;--line:#c6d2df;--blue:#075b93;--green:#166546;--focus:#075b93;--before:#a32235;--after:#0a6e63;--button:#e9f0f7;--button-text:#22374f;--button-hover:#dceaf7;--button-hover-border:#79a9ca;--table-head:#d9e9f7;--table-row:#edf4fa}
 *{box-sizing:border-box}
 html,body,#root{margin:0;width:100%;height:100%;min-height:100%;min-width:320px}
@@ -9,7 +9,7 @@ button,select{cursor:pointer}
 button{color:var(--button-text);background:var(--button);border:1px solid var(--line);border-radius:8px;padding:10px 15px;line-height:1.35;transition:background .15s,border-color .15s,transform .1s}
 button:hover{background:var(--button-hover);border-color:var(--button-hover-border)}
 button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role=button]:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 button.active{background:#183b56;color:#c0eaff;border-color:#4a9ac4}
 button:disabled{opacity:.5;cursor:default}
 h1,h2,h3,p{overflow-wrap:anywhere}
@@ -23,14 +23,16 @@ code{color:#b5e3ff;overflow-wrap:anywhere}
 select{max-width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:7px}
 label{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.875rem}
 .app{max-width:1460px;margin:auto;padding:24px 36px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+.top>div:first-child{flex:1 1 7.5rem;min-width:0}
 .top h1{font-size:1.35rem;margin:0}.top p{margin:8px 0 0;color:var(--muted);font-size:.875rem}
-.topstats{display:flex;gap:25px;flex-shrink:0}.topstats div{display:flex;flex-direction:column;gap:4px}.topstats b{font-size:1.45rem}.topstats span{font-size:.8rem;color:var(--muted)}
+.topstats{display:flex;flex-wrap:wrap;gap:25px;max-width:100%;margin-inline-start:auto}.topstats div{display:flex;flex-direction:column;gap:4px}.topstats b{font-size:1.45rem}.topstats span{font-size:.8rem;color:var(--muted)}
 nav{display:flex;gap:8px;margin-bottom:28px}nav button{padding:10px 18px}
-.primary-nav{position:relative}.primary-nav button{min-height:44px}
-/* Nine available destinations exceed a single row at tablet widths. Keep every route in the
-   viewport with full labels until the existing compact-label mobile layout takes over. */
-@media(max-width:1200px){.primary-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.primary-nav button{min-width:0;overflow-wrap:anywhere}}
+/* Keep captions intact even at increased text sizes. Wrap whole destinations. */
+.primary-nav{position:relative;flex-wrap:wrap}
+.primary-nav button{min-height:44px;min-width:44px;overflow-wrap:normal}
+@media(max-width:1200px){.primary-nav button{flex:1 0 18%;min-width:min-content;padding-inline:8px}}
+@media(max-width:760px){.primary-nav button{font-size:.875rem;padding-inline:4px}}
 /* P2-10: the sliding underline is the only active indicator now — a filled/bordered "active"
    button on top of it read as two competing indicators. */
 .primary-nav button{background:transparent;border-color:transparent}
@@ -63,7 +65,7 @@ nav{display:flex;gap:8px;margin-bottom:28px}nav button{padding:10px 18px}
 :root[data-theme=light] .retry-badge{background:#ffe2b0;color:#5a3b14}
 .operation{border-left:3px solid #51b9f0;padding:2px 0 2px 18px}.operation>span{font-size:.75rem;color:var(--blue);letter-spacing:.1em;text-transform:uppercase}.operation h2{font-size:1.1rem;font-weight:500;margin:8px 0;line-height:1.6}
 .answer-area{padding:0 36px 30px}.answer-mode{display:flex;gap:8px;flex-wrap:wrap}.answer-mode button{font-size:.8rem;padding:7px 10px;border-color:transparent;background:transparent}.answer-mode button.active{background:#1c3046;border-color:#395877;color:#d5ebff}
-.muted{color:var(--muted)}.small{font-size:.8rem}.primary{background:#147caf;color:white;border-color:#369ed0;font-weight:600}.primary:hover{background:#1b8ec4;border-color:#7ccffa}.reveal-button{width:100%;padding:14px;margin-top:24px}
+.muted{color:var(--muted)}.small{font-size:.8rem}.primary{background:#096d9e;color:white;border-color:#369ed0;font-weight:600}.primary:hover{background:#08587e;border-color:#7ccffa}.reveal-button{width:100%;padding:14px;margin-top:24px}
 textarea{display:block;resize:vertical;min-height:96px;width:100%;margin-top:16px;padding:14px;background:#0a1422;border:1px solid #405875;border-radius:8px;color:#edf3fd;line-height:1.5}
 .card-back{padding:28px 36px 24px;overflow:hidden;min-height:0;min-width:0}.answer-sentence{font-size:clamp(1.5rem,2.3vw,1.9rem);font-weight:500;line-height:1.5;color:var(--green);margin:14px 0 18px}.accepted{font-size:.875rem;color:#b9d3c7}
 /* UX4-02: the question/answer divider belongs only to the training card's downward *expand*
@@ -106,7 +108,7 @@ details{margin:16px 0;color:var(--muted);font-size:.875rem}summary{cursor:pointe
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1100px){.app{padding:22px}.study-layout.with-reference{grid-template-columns:minmax(0,1fr) 330px}.card-front,.card-back,.answer-area{padding-left:24px;padding-right:24px}.ratings button{padding:10px 4px}}
 @media(max-width:860px){.study-layout.with-reference{grid-template-columns:minmax(0,1fr)}.reference-panel{position:static}.chain-header{flex-direction:column;align-items:stretch}.chain-header ol{gap:10px}.study-toolbar{align-items:flex-start}}
-@media(max-width:600px){.app{padding:16px 12px}.top{gap:12px;align-items:start}.top h1{font-size:1rem}.top p{display:none}.topstats{gap:15px}.topstats b{font-size:1.1rem}nav{gap:6px;margin-bottom:20px}nav button{font-size:.875rem;padding:9px 8px;flex:1}.study-toolbar{flex-direction:column}.chain-header{margin:15px 0}.chain-header ol{gap:6px}.chain-header li{font-size:.75rem}.card-meta{padding:14px 18px;flex-wrap:wrap}.card-front{padding:24px 20px}.answer-area,.card-back{padding-left:20px;padding-right:20px}.answer-mode button{padding:8px;font-size:.75rem}.ratings{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ratings button{padding:10px 3px}.session-complete{padding:24px 20px}.change-pair{font-size:.85rem}.topstats div{max-width:90px}}
+@media(max-width:600px){.app{padding:16px 12px}.top{gap:12px;align-items:start}.top h1{font-size:1rem}.top p{display:none}.topstats{gap:15px}.topstats b{font-size:1.1rem}nav{gap:6px;margin-bottom:20px}nav button{font-size:.875rem;padding:9px 8px;flex:1}.study-toolbar{flex-direction:column}.chain-header{margin:15px 0}.chain-header ol{gap:6px}.chain-header li{font-size:.75rem}.card-meta{padding:14px 18px;flex-wrap:wrap}.card-front{padding:24px 20px}.answer-area,.card-back{padding-left:20px;padding-right:20px}.answer-mode button{padding:8px;font-size:.75rem}.ratings{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ratings button{padding:10px 3px}.session-complete{padding:24px 20px}.change-pair{font-size:.85rem}.topstats div{max-width:6.5rem}}
 .rule-focus{margin-top:18px;padding:18px 20px;border:1px solid #7c6540;border-left:4px solid #e9b96a;border-radius:14px;background:#3a2b1d;color:#f5e5cb}
 .rule-focus small{display:block;color:#f4c879;font-weight:700;letter-spacing:.12em}
 .rule-focus strong{display:block;margin-top:8px;color:#fff4d7;font-size:1.1rem;line-height:1.5;overflow-wrap:anywhere}
@@ -145,24 +147,24 @@ details{margin:16px 0;color:var(--muted);font-size:.875rem}summary{cursor:pointe
 .native-parallel-note{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--muted)}
 .block-examples-list{margin:0;padding-left:22px}
 .block-examples-list li{margin:6px 0}
-.block-why-toggle{background:transparent;border-style:dashed;font-size:.85rem;padding:9px 14px}
+.block-why-toggle{background:transparent;border-style:dashed;font-size:.85rem;padding:9px 14px;min-height:44px}
 .block-why-content>div{padding:12px 2px 2px;color:var(--muted);font-size:.9rem;line-height:1.6}
 .block-why-content>div>p{margin:0}
 .lifehack-block{display:flex;flex-direction:column;gap:8px}
-.lifehack-toggle{background:transparent;border-style:dashed;font-size:.85rem;padding:9px 14px;text-align:left}
+.lifehack-toggle{background:transparent;border-style:dashed;font-size:.85rem;padding:9px 14px;text-align:left;min-height:44px}
 .lifehack-content>div{padding:10px 2px 2px;color:var(--muted);font-size:.9rem;line-height:1.6}
 .lifehack-content>div>p{margin:0 0 6px}
 .lifehack-citation{font-size:.8rem;font-style:italic}
-.lifehack-citation a{color:var(--blue)}
+.lifehack-citation a{color:var(--blue);display:inline-flex;align-items:center;min-height:44px}
 .lifehack-entry+.lifehack-entry{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .lifehack-source-label{font-weight:600;margin:0 0 4px}
 @media(max-width:480px){.native-parallel-row{grid-template-columns:1fr;gap:2px}.native-parallel-badge{justify-self:start;margin-top:2px}}
 
-.vocabulary-page{max-width:1350px;margin:auto}.vocabulary-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.vocabulary-heading h2{margin:0}.vocabulary-heading p{color:var(--muted);margin:6px 0}.vocabulary-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,470px);gap:20px;align-items:start}.vocabulary-catalog{padding:26px;min-width:0}
+.vocabulary-page{max-width:1350px;margin:auto}.vocabulary-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.vocabulary-heading>*{min-width:0;max-width:100%}.vocabulary-heading h2{margin:0}.vocabulary-heading p{color:var(--muted);margin:6px 0}.vocabulary-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,470px);gap:20px;align-items:start}.vocabulary-catalog{padding:26px;min-width:0}
 /* UX4-01: the flip's panel now lives on `.card-face` (see above) — this static wrapper around
    `.card-flip` must paint nothing of its own, or the old "static frame, content flips inside"
    bug comes right back. */
-.vocabulary-card{min-width:0;padding:0;background:none;border:0;box-shadow:none}.vocabulary-prompt{font-size:clamp(1.8rem,3vw,2.7rem);font-weight:650;color:#f3f7ff;margin:20px 0}.vocabulary-card .reveal-button{margin-top:18px}.vocabulary-card textarea{display:block;width:100%;min-height:95px;margin-top:14px}.vocabulary-answer{border-top:1px solid var(--line);padding-top:20px}.vocabulary-answer>p[lang]{font-size:1.5rem;color:var(--green);margin:8px 0}.vocabulary-answer dl{display:grid;gap:9px}.vocabulary-answer dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}.vocabulary-answer dt{color:var(--muted)}.vocabulary-answer dd{margin:0}.vocabulary-card .ratings{margin-top:20px}.catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.catalog-toolbar h3{margin:0}.vocabulary-catalog>label{margin:18px 0}.catalog-list{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:10px}.catalog-row{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);color:#e0e9f5;font-size:.9rem}.catalog-row:last-child{border:0}.catalog-row input{width:18px;height:18px;flex:none}.catalog-row>span{display:grid;gap:2px;flex:1;min-width:0}.catalog-row small{color:var(--muted)}.catalog-row button{font-size:.72rem;padding:5px 8px}.vocabulary-editor{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.editor-fields input,.editor-fields select{width:100%;background:#0e1825;color:#e0e9f5;border:1px solid #3b4b61;border-radius:7px;padding:10px}.vocabulary-editor .actions,.vocabulary-catalog>.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.vocabulary-view a{color:var(--blue)}@media(max-width:850px){.vocabulary-layout{grid-template-columns:1fr}.vocabulary-heading{align-items:start;flex-direction:column}.vocabulary-catalog{padding:18px}}@media(max-width:500px){.editor-fields{grid-template-columns:1fr}.vocabulary-answer dl>div{grid-template-columns:1fr;gap:2px}}
+.vocabulary-card{min-width:0;padding:0;background:none;border:0;box-shadow:none}.vocabulary-prompt{font-size:clamp(1.8rem,3vw,2.7rem);font-weight:650;color:#f3f7ff;margin:20px 0}.vocabulary-card .reveal-button{margin-top:18px}.vocabulary-card textarea{display:block;width:100%;min-height:95px;margin-top:14px}.vocabulary-answer{border-top:1px solid var(--line);padding-top:20px}.vocabulary-answer>p[lang]{font-size:1.5rem;color:var(--green);margin:8px 0}.vocabulary-answer dl{display:grid;gap:9px}.vocabulary-answer dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}.vocabulary-answer dt{color:var(--muted)}.vocabulary-answer dd{margin:0}.vocabulary-card .ratings{margin-top:20px}.catalog-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.catalog-toolbar h3{margin:0}.vocabulary-catalog>label{margin:18px 0}.catalog-list{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:10px}.catalog-row{display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);color:#e0e9f5;font-size:.9rem}.catalog-row:last-child{border:0}.catalog-row input{width:18px;height:18px;flex:none}.catalog-row>span{display:grid;gap:2px;flex:1;min-width:0}.catalog-row span{min-width:0;overflow-wrap:anywhere}.catalog-row small{color:var(--muted)}.catalog-row button{font-size:.72rem;padding:5px 8px}.vocabulary-editor{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.editor-fields input,.editor-fields select{width:100%;background:#0e1825;color:#e0e9f5;border:1px solid #3b4b61;border-radius:7px;padding:10px}.vocabulary-editor .actions,.vocabulary-catalog>.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.vocabulary-view a{color:var(--blue)}@media(max-width:850px){.vocabulary-layout{grid-template-columns:1fr}.vocabulary-heading{align-items:start;flex-direction:column}.vocabulary-catalog{padding:18px}}@media(max-width:500px){.editor-fields{grid-template-columns:1fr}.vocabulary-answer dl>div{grid-template-columns:1fr;gap:2px}}
 .vocabulary-catalog textarea{display:block;width:100%;min-height:90px;margin:8px 0 14px;background:#0e1825;color:#e0e9f5;border:1px solid #3b4b61;border-radius:7px;padding:10px}
 .vocabulary-card{touch-action:pan-y}
 /* UX5: the reveal target (unrevealed front only, see VocabularyWeb.kt) reads as clickable even
@@ -208,20 +210,8 @@ details{margin:16px 0;color:var(--muted);font-size:.875rem}summary{cursor:pointe
 .settings-toggle input:checked{background:var(--blue)}
 .settings-toggle input:checked::after{transform:translateX(18px)}
 [data-motion=reduced] *,[data-motion=reduced] *::before,[data-motion=reduced] *::after,[data-animations=off] *,[data-animations=off] *::before,[data-animations=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-/* UX4-11: on a touch/coarse pointer, the rating buttons are visually collapsed to nothing (swipe/
-   keyboard cover rating there) but stay in the DOM and a11y tree — `sr-only`/clip, never
-   `display:none`/`visibility:hidden`/`aria-hidden`, which would actually remove them from Tab
-   order and screen readers (the project's own kmp-web rule: "keep named buttons and keyboard
-   actions equivalent"). See FlipCardRivePlan.md §17.8.1 for why this is an explicit, flagged
-   decision rather than the literal "no buttons at all" request.
-   Deviation from the plan's literal `,(max-width:480px)` OR-clause: a narrow *fine-pointer*
-   desktop browser window matches `max-width:480px` too, which silently made every rating button
-   unclickable by mouse there (RED: `kotlin-method-cycle.spec.ts`'s 320px-viewport click on
-   "2 Вспомнил" — `.ratings` clipped to 1×1px, so `elementFromPoint` resolved to `.card-back`
-   instead of the button, on every engine, not just touch). `pointer: coarse` alone correctly
-   targets touch/stylus input regardless of viewport width, per the request's own "на телефоне"
-   scope, and leaves a resizable desktop window's mouse users with working buttons. */
-@media (pointer:coarse){.ratings{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px}}
+/* Rating buttons stay visible and usable on coarse and fine pointers; swiping the revealed card
+   remains an additional way to rate it. */
 /* UX5: replaces the View Transitions crossfade (measured no faster — see FlipCardRivePlan.md
    §19/tabs.json — and visually not what was asked for: a phone-style page slide, not a fade).
    `display:grid` + `grid-template-columns:1fr` with every `.route-content` pinned to the same
@@ -269,7 +259,35 @@ details{margin:16px 0;color:var(--muted);font-size:.875rem}summary{cursor:pointe
 :root[data-theme=light] .tile-correct{background:#d9f2e4;border:2px solid #5fa97c;color:#15533d}
 :root[data-theme=light] .tile-incorrect{background:#fce5e8;border:2px solid #c66b79;color:#812438}
 .tile-row+.collapsible{margin-bottom:10px}
-@media(max-width:600px){.top{padding-bottom:10px;margin-bottom:10px}.topstats b{font-size:1rem}.topstats span{font-size:.68rem}.app{padding-top:12px}nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}nav button{min-width:0;font-size:.65rem;padding:8px 1px;overflow-wrap:normal}.study-toolbar{margin-bottom:8px}.chain-header{margin:8px 0;min-width:0}.chain-header ol{flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;padding-bottom:7px}.chain-header li{white-space:nowrap}.card-front{padding-top:18px;padding-bottom:12px}.source-sentence{margin:8px 0 14px}.answer-area{padding-bottom:18px}.answer-area .reveal-button{margin-top:12px}.settings-panel{padding:17px}}
+@media(max-width:600px){.top{padding-bottom:10px;margin-bottom:10px}.topstats b{font-size:1rem}.topstats span{font-size:.68rem}.app{padding-top:12px}.primary-nav{gap:4px;margin-bottom:12px}.primary-nav button{flex:1 0 auto;font-size:.8125rem;padding:8px 3px}.study-toolbar{margin-bottom:8px}.chain-header{margin:8px 0;min-width:0}.chain-header ol{flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;padding-bottom:7px}.chain-header li{white-space:nowrap}.card-front{padding-top:18px;padding-bottom:12px}.source-sentence{margin:8px 0 14px}.answer-area{padding-bottom:18px}.answer-area .reveal-button{margin-top:12px}.settings-panel{padding:17px}}
+
+@media(max-width:600px){
+  /* WebKit's native menu buttons can stay 22px high even with min-height. */
+  select:not([multiple]):not([size]){
+    -webkit-appearance:none;appearance:none;min-height:44px;
+    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+    background-position:right 15px center,right 10px center;background-size:5px 5px;background-repeat:no-repeat;
+    padding-right:28px
+  }
+  .study-toolbar{gap:8px}
+  .study-toolbar .subnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(45%,8.5rem)),1fr));width:100%}
+  .study-toolbar .subnav button{min-height:44px;overflow-wrap:anywhere;font-size:.8125rem;padding:4px 6px}
+  .study-options,.study-options label{width:100%;min-width:0}
+  .study-options label,.chain-header label{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;font-size:.8125rem;gap:6px}
+  .study-options select,.chain-header select{width:100%;min-width:0;min-height:44px;padding:8px 28px 8px 8px;font-size:1rem}
+  .chain-header{gap:8px}
+  .chain-header ol{gap:8px;flex-wrap:wrap;padding-bottom:0}
+  .card-meta{padding:10px 16px}
+}
+@media(forced-colors:active){
+  select:not([multiple]):not([size]){appearance:auto;background-image:none}
+}
+@media(max-width:360px){
+  .primary-nav button{flex-basis:30%}
+  .primary-nav{padding:0;margin-bottom:8px}
+  .top{padding-bottom:6px;margin-bottom:6px}
+  .study-toolbar .subnav button{font-size:.8rem}
+}
 
 /* UX4-09: no dashed box any more — the whole face is now the swipe zone (and the element that
    tilts/translates with the finger/mouse, see installSwipeCard), so a separate boxed "hint zone"
@@ -294,19 +312,15 @@ details{margin:16px 0;color:var(--muted);font-size:.875rem}summary{cursor:pointe
 
 /* P2-13: compact, side-by-side rating buttons (the request's own "compact, well designed") — the
    hint text is dropped since the interval next to it already says the same thing as the label.
-   Gated to wider viewports: a narrow *fine-pointer* window (rare, but real — see UX4-11's own
-   `(pointer:coarse)`-only gate a few lines up) still renders these buttons, and three inline
-   children (label/hint/interval) in a row have no room there — label text itself wrapped
-   mid-word. The taller, stacked layout below 601px is the same one narrow *touch* screens already
-   had before this fix (invisible there anyway, collapsed by the coarse-pointer rule). */
+   Gated to wider viewports: three inline children (label/hint/interval) need more room than a
+   narrow window provides. Below 601px the buttons retain their stacked layout. */
 .ratings button span{font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;background:var(--surface-raised)}
 @media(min-width:601px){
   .ratings button{min-height:0;flex-direction:row;justify-content:space-between;padding:12px 16px}
   .ratings button small{display:none}
 }
-/* W4/U3: superseded the old always-hide-on-coarse rule — TrainingWebApp.kt now renders a
-   swipe-worded hint for a coarse pointer instead of the keyboard-worded one, so the footer stays
-   visible there too (see its own doc comment). */
+/* W4/U3: TrainingWebApp.kt renders a swipe-worded hint for a coarse pointer instead of the
+   keyboard-worded hint. The visible rating buttons remain an alternative to that gesture. */
 /* P3-15: `minmax(0,1fr)` (not a fixed track) is what lets a long value wrap instead of forcing the
    label column wider; `max-content` still gives the label exactly the room its longest row needs. */
 
