@@ -9,9 +9,7 @@ compiled bundle or adapted for an exercise.
 
 | Component | Terms and notices |
 | --- | --- |
-| js-joda core 3.2.0 | [BSD-3-Clause license](notices/js-joda-core.txt) and [bundled copyright notices](composeApp.js.LICENSE.txt). |
-| Kotlin, Compose Multiplatform and Skiko | Upstream [Kotlin](https://github.com/JetBrains/kotlin), [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) and [Skiko](https://github.com/JetBrains/skiko) projects use [Apache 2.0](notices/apache-2.0.txt). |
-| Skia | [Skia license](notices/skia.txt). |
+| Kotlin | [Kotlin](https://github.com/JetBrains/kotlin) ships under [Apache 2.0](notices/apache-2.0.txt). |
 | Rive web runtime | `rive/rive.js` and `rive/rive.wasm` contain [@rive-app/canvas-lite 2.43.1](https://www.npmjs.com/package/@rive-app/canvas-lite/v/2.43.1). See the [Rive MIT license](notices/rive-web.txt). |
 
 ## Rive animations
@@ -26,14 +24,21 @@ These assets are distributed unmodified under [CC BY 4.0](https://creativecommon
 
 ## Exam content
 
-- The Polish certification exam materials, including Polish recordings in
-  `exam-audio/` and the images in `exam-images/`, come from the
-  [official sample tests](https://certyfikatpolski.pl/o-egzaminie/przykladowe-testy-zbiory-zadan/)
-  and [past exams](https://certyfikatpolski.pl/o-egzaminie/testy-egzaminacyjne-z-poprzednich-lat/).
-  The project does not grant reuse rights for those materials under its MIT license.
-- English listening recordings named `EN-ORIG-*.mp3` are sourced from Voice of
-  America Learning English. The [A1 recording](https://voa-audio.voanews.eu/vle/2016/02/08/49485bf8-4277-47f6-9abe-617ee2473f8c.mp3)
-  is uncut. The [A2](https://voa-audio.voanews.eu/vle/2016/07/11/e0c9e4c4-584b-4bd7-a4d5-a4b1f7bdfa8f.mp3),
-  [B1](https://voa-audio.voanews.eu/vle/2017/08/31/3bf697ff-3ef5-4d59-8dcd-52613e2e7e9d.mp3)
-  and [B2](https://voa-audio.voanews.eu/vle/2024/01/05/01000000-c0a8-0242-1691-08dc0d8ed831.mp3)
-  recordings are excerpts. The project does not apply its MIT license to these recordings.
+The Polish B1 practice exam uses four recordings and six illustrations created
+for Biome Lingua. The recordings are in [exam-audio/pl/b1/](exam-audio/pl/b1/)
+and the illustrations are in [exam-images/shared/](exam-images/shared/).
+
+## Earlier distributions
+
+The [previous web build](https://github.com/german-krasnikov/biome-lingua/tree/97dfe5abdfab81cd017000a4464c26ccfa8faa6f)
+used additional runtime components. The project keeps their notices here for
+readers of those releases.
+
+| Component | Terms and notices |
+| --- | --- |
+| js-joda core 3.2.0 | [BSD-3-Clause license](notices/js-joda-core.txt) and [bundled copyright notices](https://github.com/german-krasnikov/biome-lingua/blob/97dfe5abdfab81cd017000a4464c26ccfa8faa6f/composeApp.js.LICENSE.txt). |
+| Kotlin, Compose Multiplatform and Skiko | Upstream [Kotlin](https://github.com/JetBrains/kotlin), [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) and [Skiko](https://github.com/JetBrains/skiko) projects use [Apache 2.0](notices/apache-2.0.txt). |
+| Skia | [Skia license](notices/skia.txt). |
+
+The [older exam collection](https://github.com/german-krasnikov/biome-lingua/blob/97dfe5abdfab81cd017000a4464c26ccfa8faa6f/THIRD-PARTY-NOTICES.md#exam-content)
+has separate credits for Polish certification materials and Voice of America recordings.

@@ -10,7 +10,7 @@ Practice Polish or English through a Russian-language interface. Start with the 
 2. Read the prompt and advance to the exercise. Reformulate the sentence starting with *Widzę…* (“I see…”), then reveal the answer and check the endings.
 3. Choose the rating for “repeat” or “remembered.” To try the English course, open Settings and change the language you are learning to English.
 
-The menu names above are English translations of the Russian interface. The app also includes vocabulary practice, reference tables, listening exercises, and exam tasks. To move your results to another browser, export them from the Progress screen.
+The menu names above are English translations of the Russian interface. Both courses include vocabulary practice and reference tables. The Polish course also includes a B1 practice exam with listening tasks. To move your results to another browser, export them from the Progress screen.
 
 ## Run locally
 
@@ -28,12 +28,11 @@ Open [the local app](http://127.0.0.1:8000/) and try the first card. Press Ctrl+
 
 GitHub Pages serves the root of `main`. The entry point is [index.html](index.html). The [loader](composeApp.js) checks browser support for the required WebAssembly features and chooses the Wasm or JavaScript application bundle. The distribution includes [exam audio](exam-audio/), [exam images](exam-images/), and [Rive animations](rive/).
 
-To update the site, copy in the generated distribution from the Compose build project. Keep the loader, JavaScript bundles, and Wasm files from the same build and preserve the asset paths. This checkout contains the deployment artifacts only. Before publishing, serve the updated files locally, complete a card, switch courses, and play a listening exercise.
+Update the site from the Kotlin web build. Keep the loader, JavaScript bundles, and Wasm files from the same build and preserve the asset paths. This checkout contains the deployment artifacts only. Before publishing, serve the updated files locally, complete a Polish card, play a [B1 exam recording](docs/index.html#courses) and switch to English.
 
 [Maintainer guide](AI/README.md)
 
 ## License
 
 The original Biome Lingua software and documentation are available under the
-[MIT License](LICENSE). Bundled dependencies, animations, and third-party exam
-materials retain their own terms. See [Third-party notices](THIRD-PARTY-NOTICES.md).
+[MIT License](LICENSE). Bundled dependencies and animations retain their own terms. See [Third-party notices](THIRD-PARTY-NOTICES.md).
