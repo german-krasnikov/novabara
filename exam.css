@@ -83,6 +83,7 @@
 
 /* Reading */
 .exam-reading-text { padding: 16px; background: var(--surface-raised, #142133); color: var(--text, #e4ebf5); border-radius: 12px; margin-bottom: 16px; line-height: 1.7; font-size: 1rem; }
+.exam-reading-passage-title { margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; }
 .exam-reading-text p { margin: 0 0 8px; }
 .exam-reading-questions { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
 .exam-reading-q { display: flex; flex-direction: column; gap: 6px; }

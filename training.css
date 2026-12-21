@@ -66,6 +66,10 @@ nav{display:flex;gap:8px;margin-bottom:28px}nav button{padding:10px 18px}
 .operation{border-left:3px solid #51b9f0;padding:2px 0 2px 18px}.operation>span{font-size:.75rem;color:var(--blue);letter-spacing:.1em;text-transform:uppercase}.operation h2{font-size:1.1rem;font-weight:500;margin:8px 0;line-height:1.6}
 .answer-area{padding:0 36px 30px}.answer-mode{display:flex;gap:8px;flex-wrap:wrap}.answer-mode button{font-size:.8rem;padding:7px 10px;border-color:transparent;background:transparent}.answer-mode button.active{background:#1c3046;border-color:#395877;color:#d5ebff}
 .muted{color:var(--muted)}.small{font-size:.8rem}.primary{background:#096d9e;color:white;border-color:#369ed0;font-weight:600}.primary:hover{background:#08587e;border-color:#7ccffa}.reveal-button{width:100%;padding:14px;margin-top:24px}
+.training-answer-field{position:relative;margin-top:16px}
+.training-answer-field textarea{margin-top:0}
+.training-answer-hint{position:absolute;inset:15px 15px auto;color:var(--muted);line-height:1.5;pointer-events:none}
+.training-answer-field textarea:not(:placeholder-shown)+.training-answer-hint{display:none}
 textarea{display:block;resize:vertical;min-height:96px;width:100%;margin-top:16px;padding:14px;background:#0a1422;border:1px solid #405875;border-radius:8px;color:#edf3fd;line-height:1.5}
 .card-back{padding:28px 36px 24px;overflow:hidden;min-height:0;min-width:0}.answer-sentence{font-size:clamp(1.5rem,2.3vw,1.9rem);font-weight:500;line-height:1.5;color:var(--green);margin:14px 0 18px}.accepted{font-size:.875rem;color:#b9d3c7}
 /* UX4-02: the question/answer divider belongs only to the training card's downward *expand*
