@@ -212,6 +212,7 @@ details{margin:16px 0;color:var(--muted);font-size:.875rem}summary{cursor:pointe
 .settings-toggle input{appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
 .settings-toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.16,1,.3,1)}
 .settings-toggle input:checked{background:var(--blue)}
+.analytics-consent{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}.analytics-consent h3{margin:0 0 8px}
 .settings-toggle input:checked::after{transform:translateX(18px)}
 [data-motion=reduced] *,[data-motion=reduced] *::before,[data-motion=reduced] *::after,[data-animations=off] *,[data-animations=off] *::before,[data-animations=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 /* Rating buttons stay visible and usable on coarse and fine pointers; swiping the revealed card
