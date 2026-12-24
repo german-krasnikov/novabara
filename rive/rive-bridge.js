@@ -176,18 +176,22 @@
   function prewarm() {
     prewarmScheduled = false;
     if (prewarmed || gated()) return;
-    withRive(function (rive) {
-      if (!rive || gated() || prewarmed) return;
-      try {
-        configureWasm(rive);
-        prewarmed = true;
-        var canvas = document.createElement('canvas');
-        canvas.width = 1; canvas.height = 1;
-        var instance = new rive.Rive({
-          src: 'rive/confetti.riv', canvas: canvas, stateMachines: 'State Machine 1',
-          autoplay: false, onLoad: function () { if (instance) clean(instance); },
-        });
-      } catch (e) { prewarmed = false; }
+    withEffects(function (effects) {
+      var spec = effects && effects.RATING_EFFECTS.remembered[0];
+      if (!spec || gated()) return;
+      withRive(function (rive) {
+        if (!rive || gated() || prewarmed) return;
+        try {
+          configureWasm(rive);
+          prewarmed = true;
+          var canvas = document.createElement('canvas');
+          canvas.width = 1; canvas.height = 1;
+          var instance = new rive.Rive({
+            src: spec.src, canvas: canvas, stateMachines: spec.stateMachine,
+            autoplay: false, onLoad: function () { if (instance) clean(instance); },
+          });
+        } catch (e) { prewarmed = false; }
+      });
     });
   }
   function schedulePrewarm() {
