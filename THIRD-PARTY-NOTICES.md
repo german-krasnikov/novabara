@@ -45,17 +45,17 @@ and the illustrations are in [exam-images/shared/](exam-images/shared/).
 
 ## Earlier distributions
 
-The [previous web build](https://github.com/german-krasnikov/novabara/tree/97dfe5abdfab81cd017000a4464c26ccfa8faa6f)
+The [previous web build](https://github.com/german-krasnikov/novabara/tree/1dc7f7059b8593b41126efa51b8c34b15a21dcd7)
 used additional runtime components. The project keeps their notices here for
 readers of those releases.
 
 | Component | Terms and notices |
 | --- | --- |
-| js-joda core 3.2.0 | [BSD-3-Clause license](notices/js-joda-core.txt) and [bundled copyright notices](https://github.com/german-krasnikov/novabara/blob/97dfe5abdfab81cd017000a4464c26ccfa8faa6f/composeApp.js.LICENSE.txt). |
+| js-joda core 3.2.0 | [BSD-3-Clause license](notices/js-joda-core.txt) and [bundled copyright notices](https://github.com/german-krasnikov/novabara/blob/1dc7f7059b8593b41126efa51b8c34b15a21dcd7/composeApp.js.LICENSE.txt). |
 | Compose Multiplatform and Skiko | Upstream [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) and [Skiko](https://github.com/JetBrains/skiko) projects use [Apache 2.0](notices/apache-2.0.txt). |
 | Skia | [Skia license](notices/skia.txt). |
 
-The [older exam collection](https://github.com/german-krasnikov/novabara/blob/97dfe5abdfab81cd017000a4464c26ccfa8faa6f/THIRD-PARTY-NOTICES.md#exam-content)
+The [older exam collection](https://github.com/german-krasnikov/novabara/blob/1dc7f7059b8593b41126efa51b8c34b15a21dcd7/THIRD-PARTY-NOTICES.md#exam-content)
 has separate credits for Polish certification materials and Voice of America recordings.
 
 ## License texts
