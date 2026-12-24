@@ -1,8 +1,8 @@
-# Biome Lingua
+# Novabara
 
 Practice Polish or English through a Russian-language interface. Start with the Polish sentence *To jest moja piękna żona* (“This is my beautiful wife”). How would you say “I see my beautiful wife”? Try the sentence, reveal the answer, and rate how well you remembered it. The app saves progress in your browser and schedules reviews using FSRS.
 
-**[Open Biome Lingua](https://german-krasnikov.github.io/biome-lingua/)** · [Learner guide](https://german-krasnikov.github.io/biome-lingua/docs/) · [Local distribution guide](https://german-krasnikov.github.io/biome-lingua/docs/distribution.html)
+**[Open Novabara](https://german-krasnikov.github.io/novabara/)** · [Learner guide](https://german-krasnikov.github.io/novabara/docs/) · [Local distribution guide](https://german-krasnikov.github.io/novabara/docs/distribution.html)
 
 ## Try a sentence card
 
@@ -17,8 +17,8 @@ The menu names above are English translations of the Russian interface. Both cou
 The repository contains the built web app, including exam recordings. With Git and Python 3 installed, run the following commands.
 
 ```sh
-git clone https://github.com/german-krasnikov/biome-lingua.git
-cd biome-lingua
+git clone https://github.com/german-krasnikov/novabara.git
+cd novabara
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -34,5 +34,5 @@ Update the site from the Kotlin web build. Keep the loader, JavaScript bundles, 
 
 ## License
 
-The original Biome Lingua software and documentation are available under the
+The original Novabara software and documentation are available under the
 [MIT License](LICENSE). Bundled dependencies and animations retain their own terms. See [Third-party notices](THIRD-PARTY-NOTICES.md).

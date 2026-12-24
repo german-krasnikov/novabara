@@ -12,4 +12,4 @@ This repository is the web distribution. Its entry point is [index.html](../inde
 
 Serve the checkout over HTTP using the [local distribution guide](../docs/distribution.html). Start from the [learner guide](../docs/index.html), open the trainer, complete a Polish sentence card and play a B1 recording under **Экзамен → Начать → Słuchanie → Zacznij → Odtwórz**. Then switch to English and check that English cards load and the exam tab is hidden. A successful audio check includes advancing playback time. Some recordings are fetched from GitHub Pages even on a local run.
 
-After a deployment, repeat the navigation under the real `/biome-lingua/` prefix and open `/biome-lingua/docs/distribution.html` directly. A successful root request alone does not establish that the nested guides, bundles or recordings loaded.
+After a deployment, repeat the navigation under the real `/novabara/` prefix and open `/novabara/docs/distribution.html` directly. A successful root request alone does not establish that the nested guides, bundles or recordings loaded.
