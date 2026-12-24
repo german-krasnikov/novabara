@@ -87,7 +87,7 @@
     if (ratingTimer !== null) clearTimeout(ratingTimer);
     ratingTimer = null;
     stopRating();
-    var overlay = document.getElementById('biome-lingua-rive-overlay');
+    var overlay = document.getElementById('novabara-rive-overlay');
     if (overlay) overlay.style.display = 'none';
   }
   function cancelChain() {
@@ -95,7 +95,7 @@
     if (chainTimer !== null) clearTimeout(chainTimer);
     chainTimer = null;
     stopChain();
-    var overlay = document.getElementById('biome-lingua-rive-chain');
+    var overlay = document.getElementById('novabara-rive-chain');
     if (overlay) overlay.style.display = 'none';
   }
   function current(overlay, attribute, value, generation, chain) {
@@ -204,7 +204,7 @@
   function disposeAllRive() {
     cancelRating();
     cancelChain();
-    [['biome-lingua-rive-overlay', 'data-rive-effect'], ['biome-lingua-rive-chain', 'data-rive-chain']]
+    [['novabara-rive-overlay', 'data-rive-effect'], ['novabara-rive-chain', 'data-rive-chain']]
       .forEach(function (pair) {
         var overlay = document.getElementById(pair[0]);
         if (overlay) { overlay.removeAttribute(pair[1]); overlay.removeAttribute('data-rive-owner'); }
@@ -214,13 +214,13 @@
   }
 
   function react(overlay) {
-    if (overlay.id === 'biome-lingua-rive-overlay') {
+    if (overlay.id === 'novabara-rive-overlay') {
       var rating = overlay.getAttribute('data-rive-effect') || '';
       if (rating === lastRatingValue) return;
       lastRatingValue = rating;
       if (!rating || gated()) { cancelRating(); overlay.style.display = 'none'; return; }
       playRating(overlay, rating);
-    } else if (overlay.id === 'biome-lingua-rive-chain') {
+    } else if (overlay.id === 'novabara-rive-chain') {
       var chain = overlay.getAttribute('data-rive-chain') || '';
       if (chain === lastChainValue) return;
       lastChainValue = chain;
@@ -230,8 +230,8 @@
   }
 
   function attach() {
-    if (!document.body || document.body.__biomeLinguaRiveObserved) return;
-    document.body.__biomeLinguaRiveObserved = true;
+    if (!document.body || document.body.__novabaraRiveObserved) return;
+    document.body.__novabaraRiveObserved = true;
     new MutationObserver(function (mutations) {
       for (var i = 0; i < mutations.length; i++) {
         var mutation = mutations[i];
@@ -248,8 +248,8 @@
       attributes: true, attributeFilter: ['data-motion', 'data-animations'],
     });
     document.addEventListener('visibilitychange', function () { if (document.hidden) disposeAllRive(); });
-    var rating = document.getElementById('biome-lingua-rive-overlay');
-    var chain = document.getElementById('biome-lingua-rive-chain');
+    var rating = document.getElementById('novabara-rive-overlay');
+    var chain = document.getElementById('novabara-rive-chain');
     if (rating) react(rating);
     if (chain) react(chain);
     if (document.body.hasAttribute('data-rive-prewarm')) schedulePrewarm();
