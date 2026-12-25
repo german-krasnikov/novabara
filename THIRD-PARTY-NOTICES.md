@@ -39,9 +39,9 @@ These assets are distributed unmodified under [CC BY 4.0](https://creativecommon
 
 ## Exam content
 
-The Polish B1 practice exam uses four recordings and six illustrations created
-for Novabara. The recordings are in [exam-audio/pl/b1/](exam-audio/pl/b1/)
-and the illustrations are in [exam-images/shared/](exam-images/shared/).
+The B1 practice exams use twelve recordings and twelve illustrations created
+for Novabara. The recordings are in [exam-audio/pl/b1/](exam-audio/pl/b1/) and
+[exam-audio/en/b1/](exam-audio/en/b1/), and the illustrations are in [exam-images/shared/](exam-images/shared/).
 
 ## Earlier distributions
 

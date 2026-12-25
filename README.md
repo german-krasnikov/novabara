@@ -18,7 +18,7 @@ To study English, open **Настройки** (Settings) and set **Изучае�
 ## What is included
 
 - Both courses have sentence cards, vocabulary and reference tables.
-- The Polish course has a B1 practice exam in Novabara's own format, with listening, reading, grammar, writing and communication sections. It is not an official exam. The English course has no exam.
+- There are three B1 practice exams in Novabara's own format: two for Polish and one for English. Each has listening, reading, grammar, writing and communication sections. They are not official exams.
 - **Прогресс** (Progress) shows your results. **Экспорт прогресса** saves a backup file. The web app has no way to load that file back, so clearing the site data or changing browsers starts your progress from zero.
 
 ## Privacy
