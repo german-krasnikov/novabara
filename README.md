@@ -10,7 +10,7 @@ A free web app for Russian speakers to practice Polish case endings with spaced 
 
 Illustration of the app's first sentence chain. The app itself looks simpler. [See all five steps](#one-sentence-five-changes). **Вспомнил** means "I remembered". **Цепочка завершена** means "Chain complete".
 
-**[Open Novabara](https://german-krasnikov.github.io/novabara/)** · [Learner guide](https://german-krasnikov.github.io/novabara/docs/) · [Your data](#your-data-and-the-limits) · [Run the built site](#run-the-built-site)
+**[Open Novabara](https://german-krasnikov.github.io/novabara/)** · **[Get it on Google Play](https://play.google.com/store/apps/details?id=app.novabara)** · [Learner guide](https://german-krasnikov.github.io/novabara/docs/) · [Your data](#your-data-and-the-limits) · [Run the built site](#run-the-built-site)
 
 ## По-русски
 
@@ -22,7 +22,7 @@ Illustration of the app's first sentence chain. The app itself looks simpler. [S
 
 Регистрация не нужна, прогресс хранится в браузере. Если очистить данные сайта, он начнётся с нуля.
 
-**[Открыть Novabara](https://german-krasnikov.github.io/novabara/)**
+**[Открыть Novabara](https://german-krasnikov.github.io/novabara/)** · **[Novabara в Google Play](https://play.google.com/store/apps/details?id=app.novabara)**
 
 ## Make Your First Sentence
 
@@ -93,7 +93,7 @@ The local copy keeps its own progress, and its exam recordings still come from G
 <details>
 <summary>Privacy and support pages for the native versions</summary>
 
-The native versions are not available in app stores. This site hosts their pages: [Android privacy](https://german-krasnikov.github.io/novabara/android-privacy.html), [iOS privacy](https://german-krasnikov.github.io/novabara/ios-privacy.html), [iOS support](https://german-krasnikov.github.io/novabara/ios-support.html), [macOS privacy](https://german-krasnikov.github.io/novabara/macos-privacy.html) and [macOS support](https://german-krasnikov.github.io/novabara/macos-support.html).
+The Android app is on [Google Play](https://play.google.com/store/apps/details?id=app.novabara). The iOS and macOS versions are not in the App Store yet. This site hosts their pages: [Android privacy](https://german-krasnikov.github.io/novabara/android-privacy.html), [iOS privacy](https://german-krasnikov.github.io/novabara/ios-privacy.html), [iOS support](https://german-krasnikov.github.io/novabara/ios-support.html), [macOS privacy](https://german-krasnikov.github.io/novabara/macos-privacy.html) and [macOS support](https://german-krasnikov.github.io/novabara/macos-support.html).
 
 </details>
 
