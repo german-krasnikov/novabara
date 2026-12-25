@@ -1,37 +1,84 @@
-<img src="./apple-touch-icon.png" width="96" height="96" alt="Novabara icon: a capybara in water with two speech bubbles">
-
 # Novabara
 
-Novabara is a free web app for practicing Polish or English grammar and vocabulary. The interface and explanations are in Russian. You change a sentence, check the answer and rate how well you remembered it. The app uses the FSRS algorithm to schedule reviews and saves progress in your browser. You don't need an account.
+**Take one Polish sentence through five changes. Check every ending.**
 
-**[Open Novabara](https://german-krasnikov.github.io/novabara/)** · [Learner guide](https://german-krasnikov.github.io/novabara/docs/) · [Run it locally](https://german-krasnikov.github.io/novabara/docs/distribution.html)
+A free web app for Russian speakers to practice Polish case endings with spaced repetition. The interface is in Russian. No account. English course too.
 
-## Try a sentence card
+**[Читать по-русски](#по-русски)**
 
-1. Open **Карточки → Цепочка предложений** (Cards → Sentence chain). The Polish course is selected on first use, and the first word set is **жена · красивый** (wife · beautiful).
-2. Read *To jest moja piękna żona* (“This is my beautiful wife”). Choose **Что скажешь? Дальше**, then **Перейти к заданию** to start the exercise.
-3. Say “I see my beautiful wife” in Polish, starting with *Widzę…*. Choose **Показать ответ** (Show answer) and compare the endings.
-4. Choose **Повторить** (Repeat) or **Вспомнил** (Remembered).
+[![You know the word. The ending slips. Six Polish sentences lined up on the word żona, whose ending changes from a to ę, y and ie. A capybara rests in warm water with a lost letter a on its head.](https://raw.githubusercontent.com/german-krasnikov/novabara/readme-assets/film.svg)](https://german-krasnikov.github.io/novabara/)
 
-To study English, open **Настройки** (Settings) and set **Изучаемый язык** (Learning language) to **Английский**.
+Illustration of the app's first sentence chain. The app itself looks simpler. [See all five steps](#one-sentence-five-changes). **Вспомнил** means "I remembered". **Цепочка завершена** means "Chain complete".
 
-## What is included
+**[Open Novabara](https://german-krasnikov.github.io/novabara/)** · [Learner guide](https://german-krasnikov.github.io/novabara/docs/) · [Your data](#your-data-and-the-limits) · [Run the built site](#run-the-built-site)
 
-- Both courses have sentence cards, vocabulary and reference tables.
-- There are three B1 practice exams in Novabara's own format: two for Polish and one for English. Each has listening, reading, grammar, writing and communication sections. They are not official exams.
-- **Прогресс** (Progress) shows your results. **Экспорт прогресса** saves a backup file. The web app has no way to load that file back, so clearing the site data or changing browsers starts your progress from zero.
+## По-русски
 
-## Privacy
+**Слово знаешь. Подводит окончание.** Novabara — бесплатный тренажёр польских падежей для русскоговорящих. Одно предложение проходит пять изменений, и после каждого видно, что изменилось и почему.
 
-Your answers, words and review schedule stay in your browser. After you finish a sentence chain or review session, the app may ask to send usage statistics through Google Analytics. It does not load the analytics script unless you choose **Разрешить** (Allow). All features work if you decline. You can change your choice in Settings with **Отправлять статистику занятий** (Send lesson statistics).
+*To jest moj**a** piękn**a** żon**a**.* → *Widzę moj**ą** piękn**ą** żon**ę**.*
 
-The [web privacy policy](https://german-krasnikov.github.io/novabara/web-privacy.html) lists what is sent and how long it is kept. It is in Russian.
+Отвечай вслух, печатай или выбирай пропущенное слово. Можно выбрать стиль объяснений, например через сравнение с русским. Темы возвращаются по системе интервальных повторений. Есть и курс английского.
 
-This site also hosts pages for the native versions, which are not available in app stores: [Android privacy](https://german-krasnikov.github.io/novabara/android-privacy.html), [iOS privacy](https://german-krasnikov.github.io/novabara/ios-privacy.html), [iOS support](https://german-krasnikov.github.io/novabara/ios-support.html), [macOS privacy](https://german-krasnikov.github.io/novabara/macos-privacy.html) and [macOS support](https://german-krasnikov.github.io/novabara/macos-support.html).
+Регистрация не нужна, прогресс хранится в браузере. Если очистить данные сайта, он начнётся с нуля.
 
-## Run locally
+**[Открыть Novabara](https://german-krasnikov.github.io/novabara/)**
 
-This repository contains the built web app. You need Git and Python 3 to serve it.
+## Make Your First Sentence
+
+Nothing to install. The Polish course opens first.
+
+1. [Open Novabara](https://german-krasnikov.github.io/novabara/). The first card is ready: *To jest moja piękna żona* ("This is my beautiful wife"). Choose **Что скажешь? Дальше** (Next), then **Перейти к заданию** (Go to the task). If the page stays blank, give it a moment and check that JavaScript is on.
+2. Start with *Widzę…* and say "I see my beautiful wife" in Polish. Choose **Показать ответ** (Show answer). You see *Widzę moj**ą** piękn**ą** żon**ę**.* The app does not listen, so you compare the endings yourself.
+3. Scroll down and rate yourself. On this new card, **Повторить** (Repeat) makes the skill due again in 1 minute, **Вспомнил** (Remembered) in 10. The next card starts from the correct sentence.
+
+- **Want the app to check you?** In step 2, choose **Напечатать ответ** (Type the answer), then **Проверить и показать ответ** (Check and show the answer). You need a Polish keyboard: *zone* does not match *żonę*.
+- **No Polish keyboard?** Choose **Собрать из слов** (Build from words) and pick the missing word. The app checks that too.
+- **Learning English?** Open **Настройки → Изучаемый язык** (Settings → Learning language) and choose **Английский**.
+
+## One Sentence, Five Changes
+
+This is the first chain in the app. Each correct sentence is the start of the next task. **Bold** marks what the app highlights.
+
+| Your task | Correct sentence |
+|---|---|
+| Start here | *To jest moja piękna żona.* |
+| Say that you see her | *Widzę moj**ą** piękn**ą** żon**ę**.* |
+| Put it in the past, as a man would say it | ***Widziałem** moją piękną żonę.* |
+| Make it negative | *Nie widziałem moj**ej** piękn**ej** żon**y**.* |
+| Change "my" to "their" | *Nie widziałem **ich** pięknej żony.* |
+| Say that you are talking about her | *Mówię o ich pięknej żon**ie**.* |
+
+One noun, four cases: nominative *żona*, accusative *żonę*, genitive *żony*, locative *żonie*. The app explains each change in Russian and lists all five answers at the end.
+
+## What You Can Practice
+
+- **Sentence chains.** Pick a word pair, such as "wife · beautiful". There are 87 Polish pairs and 21 English ones.
+- **Rules your way.** Start from the rule, a situation or a comparison with Russian, or keep theory to a minimum.
+- **Single skills.** Practice one of 26 Polish or 20 English grammar skills, or review what is due.
+- **Words.** Choose from 50 Polish or 60 English ready cards, or add your own. Recognizing a word and recalling it have separate schedules.
+- **Tables, gaps and dialogues.** Look up endings and tenses, fill a gap, find the error, or play one of two short dialogues per course.
+- **B1 practice exams.** Two Polish and one English, with grammar, reading, listening, writing and communication. The format is Novabara's own, not an official exam. Exam screens and tasks use the language you study.
+
+## How One Sentence Leads to the Next
+
+![A Polish sentence goes to your answer, then to the correct sentence with its new endings marked and a rating. That sentence returns as the next question.](https://raw.githubusercontent.com/german-krasnikov/novabara/readme-assets/how-it-works.svg)
+
+1. You get a sentence and one change to make. Say the answer, type it or choose the missing word.
+2. You see the correct sentence and what changed. The app compares typed and chosen answers. If you spoke, you compare.
+3. Your rating schedules that grammar skill with FSRS, a spaced repetition algorithm. In the picture, **Вспомнил** brings it back in 10 minutes. In a sentence chain, the correct sentence becomes the start of the next card.
+
+## Your Data and the Limits
+
+- **No account, no ads.** Your answers, words and schedule stay in this browser.
+- **Statistics are your choice.** After a chain or review session, the app may ask to send usage statistics. Google Analytics loads only if you choose **Разрешить** (Allow), and everything works if you decline. To change your mind, use **Отправлять статистику занятий** (Send practice statistics) in Settings. See [what is sent and how long it is kept](https://german-krasnikov.github.io/novabara/web-privacy.html), in Russian.
+- **Progress stays in one browser.** Clearing site data erases it, and another browser starts from zero. **Экспорт прогресса** (Export progress) saves a file, but the web app cannot load it back. You can export and import your word list on the **Слова** (Words) tab.
+- **No reminders in the browser.** Open the app to see what is due.
+- **Listening needs an internet connection.** Exam recordings load from GitHub Pages.
+
+## Run the Built Site
+
+This repository holds the built app, compiled to WebAssembly and JavaScript. Its Kotlin source is not here. To serve the app on your computer, you need Git and Python 3:
 
 ```sh
 git clone https://github.com/german-krasnikov/novabara.git
@@ -39,11 +86,16 @@ cd novabara
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Press Ctrl+C in the terminal to stop the server. The local copy keeps its own progress, separate from the published site. Exam recordings still load from GitHub Pages, so listening needs an internet connection.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Press Ctrl+C in the terminal to stop. If the port is busy, use `8001` in both places. Do not open `index.html` from disk: the page stays blank.
 
-## About this repository
+The local copy keeps its own progress, and its exam recordings still come from GitHub Pages. See [troubleshooting](https://german-krasnikov.github.io/novabara/docs/distribution.html#troubleshooting) if something does not load, or the [maintainer guide](AI/README.md) to update the site.
 
-GitHub Pages serves the root of `main`. The app is written in Kotlin and compiled to WebAssembly and JavaScript, with [Rive](https://rive.app/) animations. [composeApp.js](composeApp.js) picks the version your browser supports. The Kotlin source is not in this repository, and each release replaces the app files here. The [maintainer guide](AI/README.md) explains how to update the site.
+<details>
+<summary>Privacy and support pages for the native versions</summary>
+
+The native versions are not available in app stores. This site hosts their pages: [Android privacy](https://german-krasnikov.github.io/novabara/android-privacy.html), [iOS privacy](https://german-krasnikov.github.io/novabara/ios-privacy.html), [iOS support](https://german-krasnikov.github.io/novabara/ios-support.html), [macOS privacy](https://german-krasnikov.github.io/novabara/macos-privacy.html) and [macOS support](https://german-krasnikov.github.io/novabara/macos-support.html).
+
+</details>
 
 ## License
 
